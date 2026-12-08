@@ -1,12 +1,13 @@
 # STATE: encoder team
-Last updated: 2026-11-21 by Ishaan Kumar
-Current task: NOMINATE pushed; final runs on a Kaggle T4 next
-Platform / hardware today: Windows laptop, NVIDIA RTX 4070 Laptop GPU 8 GB, CUDA 12.8 (development only; final cost numbers on a Kaggle/Colab T4)
+Last updated: 2026-12-08 by Ishaan Kumar
+Current task: FINAL run done on a Kaggle T4, validator PASS; FINAL commit being pushed; error analysis next
+Platform / hardware today: Windows laptop, NVIDIA RTX 4070 Laptop GPU 8 GB, CUDA 12.8 (development only). Final runs and cost numbers: Kaggle Tesla T4, one GPU (CUDA_VISIBLE_DEVICES=0, asserted), run on 2026-12-01
 
 ## Milestones
-- data_v1 hashes verified: yes (2026-11-13, code/data_check.py)
+- data_v1 hashes verified: yes (2026-11-13, code/data_check.py; re-verified on the Kaggle T4 2026-12-01, PASS)
 - NOMINATE commit pushed: yes, 2026-11-21 (IndicBERT v2, ai4bharat/IndicBERTv2-MLM-only, lr 2e-5, batch 32, max_len 192, up to 5 epochs, patience 2)
-- FINAL commit pushed: no
+- FINAL run on T4: yes, 2026-12-01 (Kaggle notebook version "final-indicbert-lr2e-5-bs32", Save & Run All, 56 min wall-clock); validator RESULT: PASS
+- FINAL commit pushed: yes, 2026-12-08
 
 ## Data
 - Usable rows: train 17,290 / val 1,931 / test 3,756
@@ -14,6 +15,7 @@ Platform / hardware today: Windows laptop, NVIDIA RTX 4070 Laptop GPU 8 GB, CUDA
 
 ## Pinned versions (dev machine, 2026-11-13; see code/requirements.txt)
 torch 2.11.0+cu128, transformers 5.22.2, tokenizers 0.23.3, sentencepiece 0.2.3, scikit-learn 1.9.1, scipy 1.18.1, pandas 3.1.1, numpy 2.5.4, Python 3.13.7
+- Final run on the Kaggle T4 (2026-12-01): every package exactly as pinned, except torch, which is Kaggle's preinstalled 2.11.0+cu130 (same version number, CUDA 13.0 build instead of cu128; torch was not reinstalled). Python 3.13.
 
 ## Token study (train, notok; full table in code/results/token_study.csv)
 | Model | mean tokens | p99 (worst variant) | max | train truncated at 192 | posts with [UNK] |
@@ -55,8 +57,19 @@ Pilot overestimates (warm-up cost). Full grid, 48 runs: roughly 5-7 hours on thi
 - tok vs notok: within about 0.01 for every model, no consistent direction on val.
 - Grid train_min values are wall-clock on the dev laptop and include sleep pauses (e.g. 84 min for one XLM-R run); they are NOT cost numbers.
 
+## Final runs (IndicBERT v2, lr 2e-5, bs 32, max_len 192; Kaggle T4, tag final_t4, 2026-12-01)
+Val macro-F1 at the best epoch (test predictions in encoder/final/final_predictions.csv, 6 runs x 3,756 rows = 22,536)
+| Variant | Seed 42 | Seed 43 | Seed 44 | Mean | Std |
+| --- | --- | --- | --- | --- | --- |
+| notok | 0.7738 (ep 1) | 0.7755 (ep 3) | 0.7838 (ep 2) | 0.7777 | 0.0054 |
+| tok | 0.7719 (ep 3) | 0.7765 (ep 3) | 0.7889 (ep 2) | 0.7791 | 0.0088 |
+- Every run re-predicted val from the saved best epoch and matched (check OK).
+- Seed-42 val, grid (dev laptop) vs final (T4): notok 0.7808 vs 0.7738, tok 0.7744 vs 0.7719. Gaps are under 0.01, within the declared seed noise.
+- tok vs notok mean val differ by 0.0014, smaller than the seed std: no claim of a difference from val.
+- cost.json (T4, one GPU, fp16 autocast): train time 5.7 min (notok seed 42; mean over 6 runs 8.4 min), peak GPU memory 6.96 GB (max over 6 runs), latency 12.371 ms per post at bs 1 (repeat means 12.477, 12.301, 12.371), trainable params 278,042,882, model size 1060.7 MiB.
+
 ## Test-access log (date | what was run on test | who)
-(none)
+2026-12-01 | code/final.py --model indicbert --lr 2e-5 --bs 32: 6 runs (tok and notok, seeds 42, 43, 44) on a Kaggle T4, predictions written once to encoder/final/final_predictions.csv; validator PASS | Ishaan Kumar
 
 ## Decisions log (date | decision | reason)
 - 2026-11-13 | IndicBERT = ai4bharat/IndicBERTv2-MLM-only | current AI4Bharat model, BERT-style, MIT, covers en/hi/ta, ungated; v1 is ALBERT and older. Token study: lowest token count and [UNK] rate of the four
@@ -69,14 +82,18 @@ Pilot overestimates (warm-up cost). Full grid, 48 runs: roughly 5-7 hours on thi
 - 2026-11-16 | NOMINATE subject format: 'encoder: NOMINATE <model> lr<lr> bs<bs> ml<max_len>' (e.g. 'encoder: NOMINATE muril lr3e-05 bs32 ml192') | final.py refuses to open test unless a commit with exactly these tokens exists
 - 2026-11-16 | Latency and p_pos follow TEAM_AGREEMENTS section 3 (accepted 2026-11-14); code/latency.py implements 3a | tie-break rule fixed before results
 - 2026-11-13 | Class weights off by default | brief says optional but declared; revisit only if Tamil/English recall is lopsided
+- 2026-12-01 | Final stage run on our own Kaggle account (not the lead's), CUDA_VISIBLE_DEVICES=0 set in the first cell with an assert that exactly one GPU is visible, run as Save & Run All | lead's instructions; the Kaggle T4 machine has 2 GPUs and cost.json must reflect a single T4
+- 2026-12-01 | Kaggle's preinstalled torch 2.11.0+cu130 kept; all other packages installed exactly as pinned in code/requirements.txt | same torch version number as the grid, installing a cu128 build was not attempted; the CUDA build difference is disclosed here and should be stated in the paper
 
 ## Blockers and open problems
 - LLM team pushed NOMINATE and FINAL (Qwen3-1.7B, F1 head, QLoRA r16). The comparison waits on us
 - Dev laptop C: drive was full (grid crashed 2026-11-13 on a checkpoint save); per-epoch checkpoints now opt-in
 - MuRIL beats TF-IDF on val by only 0.019 macro-F1 (0.766 vs 0.747). If the tuned grid does not widen this, the encoder's advantage over a bag-of-ngrams model is marginal: say so in the paper
 - [UNK] rate of MuRIL/mBERT (about 25% of posts) may hurt them; not fixable without changing the shared text
+- The nomination was a near tie (IndicBERT 0.781 vs XLM-R 0.777 at one seed): report that the rule picked IndicBERT, not that it clearly beat XLM-R
+- Final torch build was cu130 on the T4 versus cu128 in the grid: same version number, CUDA build differs
 
 ## Next 3 actions
-1. Run code/final.py --model indicbert --lr 2e-5 --bs 32 on a Kaggle T4 (lead offered the LLM team's setup)
-2. Validator PASS, then the FINAL commit; tell the lead
-3. Error analysis (B5) on test predictions
+1. Tell the lead the FINAL commit is pushed, and mention the cu130 vs cu128 torch build
+2. Error analysis (B5) on test predictions
+3. Write the paper section on cost (cost.json) and the tok vs notok comparison on test

@@ -1,0 +1,100 @@
+{
+  "nominate_commit": "d541cd798159b2f44c88356ca2bad64ccee79341",
+  "nominate_subject": "encoder: NOMINATE indicbert lr2e-05 bs32 ml192",
+  "runs": [
+    {
+      "run_id": "indicbert_notok_s42_lr2e-05_bs32_ml192_final_t4",
+      "variant": "notok",
+      "seed": 42,
+      "val_macro_f1": 0.7738,
+      "best_epoch": 1,
+      "train_min": 5.7,
+      "peak_gpu_gb": 6.83,
+      "test_predict_sec": 3.8,
+      "gpu": "Tesla T4",
+      "test_opened_utc": "2026-12-01 18:01"
+    },
+    {
+      "run_id": "indicbert_notok_s43_lr2e-05_bs32_ml192_final_t4",
+      "variant": "notok",
+      "seed": 43,
+      "val_macro_f1": 0.7755,
+      "best_epoch": 3,
+      "train_min": 9.6,
+      "peak_gpu_gb": 6.84,
+      "test_predict_sec": 3.8,
+      "gpu": "Tesla T4",
+      "test_opened_utc": "2026-12-01 18:11"
+    },
+    {
+      "run_id": "indicbert_notok_s44_lr2e-05_bs32_ml192_final_t4",
+      "variant": "notok",
+      "seed": 44,
+      "val_macro_f1": 0.7838,
+      "best_epoch": 2,
+      "train_min": 7.6,
+      "peak_gpu_gb": 6.82,
+      "test_predict_sec": 3.8,
+      "gpu": "Tesla T4",
+      "test_opened_utc": "2026-12-01 18:19"
+    },
+    {
+      "run_id": "indicbert_tok_s42_lr2e-05_bs32_ml192_final_t4",
+      "variant": "tok",
+      "seed": 42,
+      "val_macro_f1": 0.7719,
+      "best_epoch": 3,
+      "train_min": 9.9,
+      "peak_gpu_gb": 6.95,
+      "test_predict_sec": 4.1,
+      "gpu": "Tesla T4",
+      "test_opened_utc": "2026-12-01 18:30"
+    },
+    {
+      "run_id": "indicbert_tok_s43_lr2e-05_bs32_ml192_final_t4",
+      "variant": "tok",
+      "seed": 43,
+      "val_macro_f1": 0.7765,
+      "best_epoch": 3,
+      "train_min": 9.9,
+      "peak_gpu_gb": 6.96,
+      "test_predict_sec": 4.1,
+      "gpu": "Tesla T4",
+      "test_opened_utc": "2026-12-01 18:40"
+    },
+    {
+      "run_id": "indicbert_tok_s44_lr2e-05_bs32_ml192_final_t4",
+      "variant": "tok",
+      "seed": 44,
+      "val_macro_f1": 0.7889,
+      "best_epoch": 2,
+      "train_min": 7.9,
+      "peak_gpu_gb": 6.94,
+      "test_predict_sec": 4.1,
+      "gpu": "Tesla T4",
+      "test_opened_utc": "2026-12-01 18:49"
+    }
+  ],
+  "val_macro_f1_mean_std": {
+    "notok": {
+      "mean": 0.7777,
+      "std": 0.0054
+    },
+    "tok": {
+      "mean": 0.7791,
+      "std": 0.0088
+    }
+  },
+  "cost": {
+    "team": "encoder",
+    "model": "ai4bharat/IndicBERTv2-MLM-only (full fine-tune), lr 2e-05, batch 32, max_len 192",
+    "formulation": "sequence classification head, cross-entropy, early stopping on val macro-F1 (patience 2, max 5 epochs)",
+    "hardware": "Kaggle Tesla T4 (one GPU), fp16 autocast",
+    "train_time_min": 5.7,
+    "peak_gpu_mem_gb": 6.96,
+    "trainable_params": 278042882,
+    "model_size_mb": 1060.7,
+    "latency_ms_per_post_bs1": 12.371,
+    "notes": "train_time_min and latency from the notok seed 42 run; train time mean over 6 runs 8.4 min; peak memory is the max over 6 runs; model_size_mb in MiB (2^20 bytes) of the weight files; latency per TEAM_AGREEMENTS 3a, repeat means [12.477, 12.301, 12.371] ms"
+  }
+}

@@ -47,3 +47,9 @@ mbert_tok_s42_lr3e-05_bs16_ml192,2026-11-20,mbert,bert-base-multilingual-cased,t
 mbert_tok_s42_lr3e-05_bs32_ml192,2026-11-20,mbert,bert-base-multilingual-cased,tok,42,3e-05,32,192,False,5,3,0.7518,0.6535,0.6626,0.6447,0.6885,0.6813,0.7748,0.8485,0.0,8.6,5.49,NVIDIA GeForce RTX 4070 Laptop GPU
 mbert_tok_s42_lr5e-05_bs16_ml192,2026-11-20,mbert,bert-base-multilingual-cased,tok,42,5e-05,16,192,False,5,4,0.7595,0.6672,0.6628,0.6717,0.7629,0.6837,0.7764,0.845,0.0,12.0,4.31,NVIDIA GeForce RTX 4070 Laptop GPU
 mbert_tok_s42_lr5e-05_bs32_ml192,2026-11-20,mbert,bert-base-multilingual-cased,tok,42,5e-05,32,192,False,5,3,0.7646,0.6766,0.6618,0.692,0.7242,0.7014,0.7779,0.8554,0.0,8.6,5.49,NVIDIA GeForce RTX 4070 Laptop GPU
+indicbert_notok_s42_lr2e-05_bs32_ml192_final_t4,2026-12-01,indicbert,ai4bharat/IndicBERTv2-MLM-only,notok,42,2e-05,32,192,False,3,1,0.7738,0.6965,0.6505,0.7496,0.7615,0.7258,0.7689,0.8566,0.0,5.7,6.83,Tesla T4
+indicbert_notok_s43_lr2e-05_bs32_ml192_final_t4,2026-12-01,indicbert,ai4bharat/IndicBERTv2-MLM-only,notok,43,2e-05,32,192,False,5,3,0.7755,0.6924,0.6736,0.7124,0.7618,0.7279,0.7883,0.8715,0.0,9.6,6.84,Tesla T4
+indicbert_notok_s44_lr2e-05_bs32_ml192_final_t4,2026-12-01,indicbert,ai4bharat/IndicBERTv2-MLM-only,notok,44,2e-05,32,192,False,4,2,0.7838,0.7035,0.6854,0.7225,0.7781,0.7464,0.7787,0.8785,0.0,7.6,6.82,Tesla T4
+indicbert_tok_s42_lr2e-05_bs32_ml192_final_t4,2026-12-01,indicbert,ai4bharat/IndicBERTv2-MLM-only,tok,42,2e-05,32,192,False,5,3,0.7719,0.6762,0.7151,0.6413,0.7473,0.7031,0.7911,0.8748,0.0,9.9,6.95,Tesla T4
+indicbert_tok_s43_lr2e-05_bs32_ml192_final_t4,2026-12-01,indicbert,ai4bharat/IndicBERTv2-MLM-only,tok,43,2e-05,32,192,False,5,3,0.7765,0.6936,0.6758,0.7124,0.7657,0.7289,0.7868,0.8756,0.0,9.9,6.96,Tesla T4
+indicbert_tok_s44_lr2e-05_bs32_ml192_final_t4,2026-12-01,indicbert,ai4bharat/IndicBERTv2-MLM-only,tok,44,2e-05,32,192,False,4,2,0.7889,0.7089,0.699,0.7191,0.7994,0.7399,0.7857,0.8746,0.0,7.9,6.94,Tesla T4

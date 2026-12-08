@@ -1,0 +1,12 @@
+{
+  "team": "encoder",
+  "model": "ai4bharat/IndicBERTv2-MLM-only (full fine-tune), lr 2e-05, batch 32, max_len 192",
+  "formulation": "sequence classification head, cross-entropy, early stopping on val macro-F1 (patience 2, max 5 epochs)",
+  "hardware": "Kaggle Tesla T4 (one GPU), fp16 autocast",
+  "train_time_min": 5.7,
+  "peak_gpu_mem_gb": 6.96,
+  "trainable_params": 278042882,
+  "model_size_mb": 1060.7,
+  "latency_ms_per_post_bs1": 12.371,
+  "notes": "train_time_min and latency from the notok seed 42 run; train time mean over 6 runs 8.4 min; peak memory is the max over 6 runs; model_size_mb in MiB (2^20 bytes) of the weight files; latency per TEAM_AGREEMENTS 3a, repeat means [12.477, 12.301, 12.371] ms"
+}

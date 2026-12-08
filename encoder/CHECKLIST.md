@@ -24,14 +24,14 @@
 
 ## Nominate
 - [x] Final model and configuration chosen by val macro-F1 on notok, written in STATE.md (IndicBERT v2, lr 2e-5, bs 32)
-- [ ] Commit starting with exactly 'encoder: NOMINATE', changing only encoder/, pushed before any test run
+- [x] Commit starting with exactly 'encoder: NOMINATE', changing only encoder/, pushed before any test run (d541cd7, 2026-11-21)
 
 ## Final run and submission (all cost numbers on a Kaggle/Colab T4)
-- [ ] Seeds 43 and 44 for the nominated configuration (tok and notok)
-- [ ] Nominated configuration run on test: 3 seeds x tok, notok; each test run logged in STATE.md
-- [ ] encoder/final/final_predictions.csv written (raw p_pos, no tuned threshold)
-- [ ] encoder/final/cost.json written (hardware e.g. "Kaggle T4")
-- [ ] python compare/validate_submission.py encoder prints PASS
+- [x] Seeds 43 and 44 for the nominated configuration (tok and notok) (code/results/runs.csv, tag final_t4, Kaggle T4, 2026-12-01)
+- [x] Nominated configuration run on test: 3 seeds x tok, notok; each test run logged in STATE.md (STATE.md, Test-access log, 2026-12-01)
+- [x] encoder/final/final_predictions.csv written (raw p_pos, no tuned threshold) (encoder/final/final_predictions.csv, 22,536 rows)
+- [x] encoder/final/cost.json written (hardware e.g. "Kaggle T4") (encoder/final/cost.json, "Kaggle Tesla T4 (one GPU), fp16 autocast")
+- [x] python compare/validate_submission.py encoder prints PASS (printed at the end of the T4 run, 2026-12-01)
 - [ ] FINAL commit pushed, lead told
 
 ## Wrap-up
