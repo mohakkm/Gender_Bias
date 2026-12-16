@@ -91,6 +91,7 @@ Kaggle job f1_full_s42 v1 (2026-11-14): 134 min of T4 time. Kaggle job e0_pilot 
 
 ## Test-access log (date | what was run on test | who)
 2026-11-06 | SHA256 hash only, contents not read | Mohakk with Claude Code
+2026-11-16 | A repo-wide text search (looking for the ICON metric) printed 3 test.csv rows with labels; after FINAL, nothing changed or rerun | Mohakk with Claude Code
 2026-11-15 | assemble_final.py read test ids only (no labels) to build final/final_predictions.csv; validate_submission.py llm PASS | Mohakk with Claude Code
 2026-11-14 | After NOMINATE 78655e0: test.csv uploaded as private Kaggle dataset mohakkmalvankar/seri-uli-data-v1-test (hash checked); final jobs seri-llm-final-notok and seri-llm-final-tok pushed (A3, seeds 42/43/44, test predictions) | Mohakk with Claude Code
 
